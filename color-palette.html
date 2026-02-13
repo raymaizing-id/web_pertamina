@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raymaizing Color Palette - Pertamina</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #E31E24 0%, #00A651 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 40px;
+      font-size: 1.2rem;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #E31E24;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .color-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .color-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(227, 30, 36, 0.3);
+    }
+
+    .color-swatch {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .color-info {
+      padding: 20px;
+    }
+
+    .color-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .color-values {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    .color-value {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copy-btn {
+      background: rgba(227, 30, 36, 0.2);
+      border: 1px solid rgba(227, 30, 36, 0.5);
+      color: #E31E24;
+      padding: 4px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(227, 30, 36, 0.4);
+      border-color: #E31E24;
+    }
+
+    .gradient-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .gradient-card {
+      height: 200px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .usage-example {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+    }
+
+    .button-showcase {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #E31E24 0%, #B01419 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(227, 30, 36, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #B01419 0%, #8A0F13 100%);
+      box-shadow: 0 6px 20px rgba(227, 30, 36, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #00A651 0%, #008A43 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 166, 81, 0.4);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 6px 20px rgba(0, 166, 81, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .glass-card-example {
+      background: rgba(227, 30, 36, 0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(227, 30, 36, 0.3);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(227, 30, 36, 0.2);
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Raymaizing Color Palette</h1>
+    <p class="subtitle">Pertamina Official Colors - Brand Identity System</p>
+
+    <!-- Primary Colors -->
+    <div class="section">
+      <h2 class="section-title">Primary Brand Colors</h2>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #E31E24;">Pertamina Red</div>
+          <div class="color-info">
+            <div class="color-name">Pertamina Red</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#E31E24')">Copy #E31E24</button>
+              </div>
+              <div class="color-value">
+                <span>RGB</span>
+                <span>227, 30, 36</span>
+              </div>
+              <div class="color-value">
+                <span>Usage</span>
+                <span>Primary CTAs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-swatch" style="background: #00A651;">Pertamina Green</div>
+          <div class="color-info">
+            <div class="color-name">Pertamina Green</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#00A651')">Copy #00A651</button>
+              </div>
+              <div class="color-value">
+                <span>RGB</span>
+                <span>0, 166, 81</span>
+              </div>
+              <div class="color-value">
+                <span>Usage</span>
+                <span>Secondary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-swatch" style="background: #0066CC;">Pertamina Blue</div>
+          <div class="color-info">
+            <div class="color-name">Pertamina Blue</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#0066CC')">Copy #0066CC</button>
+              </div>
+              <div class="color-value">
+                <span>RGB</span>
+                <span>0, 102, 204</span>
+              </div>
+              <div class="color-value">
+                <span>Usage</span>
+                <span>Trust & Tech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Red Shades -->
+    <div class="section">
+      <h2 class="section-title">Red Shades</h2>
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #FF6B6F;">Red Light</div>
+          <div class="color-info">
+            <div class="color-name">Red Light</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#FF6B6F')">Copy #FF6B6F</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-swatch" style="background: #E31E24;">Red Base</div>
+          <div class="color-info">
+            <div class="color-name">Red Base</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#E31E24')">Copy #E31E24</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-swatch" style="background: #B01419;">Red Dark</div>
+          <div class="color-info">
+            <div class="color-name">Red Dark</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#B01419')">Copy #B01419</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-swatch" style="background: #8A0F13;">Red Darker</div>
+          <div class="color-info">
+            <div class="color-name">Red Darker</div>
+            <div class="color-values">
+              <div class="color-value">
+                <span>HEX</span>
+                <button class="copy-btn" onclick="copyToClipboard('#8A0F13')">Copy #8A0F13</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gradients -->
+    <div class="section">
+      <h2 class="section-title">Brand Gradients</h2>
+      <div class="gradient-showcase">
+        <div class="gradient-card" style="background: linear-gradient(135deg, #E31E24 0%, #B01419 100%);">
+          Red Gradient
+        </div>
+        <div class="gradient-card" style="background: linear-gradient(135deg, #E31E24 0%, #00A651 100%);">
+          Red to Green
+        </div>
+        <div class="gradient-card" style="background: radial-gradient(circle, #E31E24 0%, #00A651 50%, #0066CC 100%);">
+          Radial Brand
+        </div>
+      </div>
+    </div>
+
+    <!-- Usage Examples -->
+    <div class="section">
+      <h2 class="section-title">Usage Examples</h2>
+      
+      <div class="usage-example">
+        <h3 style="margin-bottom: 20px;">Buttons</h3>
+        <div class="button-showcase">
+          <button class="btn btn-primary">Primary Button</button>
+          <button class="btn btn-secondary">Secondary Button</button>
+        </div>
+      </div>
+
+      <div class="usage-example">
+        <h3 style="margin-bottom: 20px;">Glassmorphism Card</h3>
+        <div class="glass-card-example">
+          <h4 style="margin-bottom: 10px;">Glass Card with Red Ambience</h4>
+          <p style="color: #999;">This card uses glassmorphism effect with Pertamina Red glow. Perfect for modern UI design.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS Code -->
+    <div class="section">
+      <h2 class="section-title">CSS Variables</h2>
+      <div class="usage-example">
+        <pre style="color: #00A651; overflow-x: auto;"><code>:root {
+  /* Pertamina Official Colors */
+  --pertamina-red: #E31E24;
+  --pertamina-green: #00A651;
+  --pertamina-blue: #0066CC;
+  
+  /* Red Shades */
+  --red-light: #FF6B6F;
+  --red-base: #E31E24;
+  --red-dark: #B01419;
+  --red-darker: #8A0F13;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Copied: ' + text);
+      });
+    }
+  </script>
+</body>
+</html>

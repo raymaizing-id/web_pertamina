@@ -1,200 +1,254 @@
-/* COLOR OVERRIDE - Purple to Hi-Tech Blue/Cyan */
-/* Deep color replacement for all purple/pink/violet colors */
+/* COLOR OVERRIDE - PERTAMINA COLORS */
+/* Warna resmi Pertamina: Merah, Hijau, Biru */
 
 :root {
-  /* Override purple variables with cyan/blue */
-  --base-color--purple-200: #9AFFFB !important; /* Cyan terang */
-  --base-color--purple-500: #2E9CBE !important; /* Biru teknologi */
-  --base-color--purple-600: #2E9CBE !important;
-  --base-color--purple-700: #1E7A9A !important;
-  --base-color--purple-800: #156078 !important;
-  --base-color--purple-900: #0D4556 !important;
+  /* Pertamina Official Colors */
+  --pertamina-red: #E31E24 !important; /* Merah Pertamina - Energy & Activity */
+  --pertamina-green: #00A651 !important; /* Hijau Pertamina - Nature & Responsibility */
+  --pertamina-blue: #0066CC !important; /* Biru Pertamina - Trust & Technology */
   
-  /* Additional purple shades */
-  --color-purple: #2E9CBE !important;
-  --color-purple-light: #9AFFFB !important;
-  --color-purple-dark: #1E7A9A !important;
+  /* Override purple variables with Pertamina Red */
+  --base-color--purple-200: #FF6B6F !important; /* Merah terang */
+  --base-color--purple-500: #E31E24 !important; /* Merah Pertamina */
+  --base-color--purple-600: #E31E24 !important;
+  --base-color--purple-700: #B01419 !important; /* Merah gelap */
+  --base-color--purple-800: #8A0F13 !important;
+  --base-color--purple-900: #6B0B0F !important;
+  
+  /* Additional color shades */
+  --color-purple: #E31E24 !important;
+  --color-purple-light: #FF6B6F !important;
+  --color-purple-dark: #B01419 !important;
 }
 
-/* Replace all purple hex colors with cyan/blue */
+/* Replace all purple hex colors with Pertamina Red */
 /* Purple: #8b5cf6, #8d5bff, #e9d5ff, #a78bfa, #c4b5fd */
-/* Replace with: #2E9CBE (blue) and #9AFFFB (cyan) */
+/* Replace with: #E31E24 (Pertamina Red) and #00A651 (Pertamina Green) */
 
-/* Text gradients */
+/* Text gradients - Pertamina Style */
 .text-color-gradient--purple,
 .helper__text_gradient--dark--vertical {
-  background-image: linear-gradient(180deg, #9AFFFB, #2E9CBE) !important;
+  background-image: linear-gradient(180deg, #E31E24, #B01419) !important;
 }
 
-/* Backgrounds with purple */
+/* Backgrounds with purple - Replace with Pertamina Red */
 [style*="#8b5cf6"],
 [style*="#8d5bff"],
 [style*="#e9d5ff"],
 [style*="#a78bfa"],
-[style*="#c4b5fd"] {
-  background-color: #2E9CBE !important;
+[style*="#c4b5fd"],
+[style*="#2E9CBE"],
+[style*="#9AFFFB"] {
+  background-color: #E31E24 !important;
 }
 
-/* Border colors */
+/* Border colors - Pertamina Red */
 [style*="border-color: #8b5cf6"],
 [style*="border-color: #8d5bff"],
-[style*="border-color: #e9d5ff"] {
-  border-color: #2E9CBE !important;
+[style*="border-color: #e9d5ff"],
+[style*="border-color: #2E9CBE"] {
+  border-color: #E31E24 !important;
 }
 
-/* Box shadows with purple glow */
+/* Box shadows with Pertamina Red glow */
 [style*="box-shadow"][style*="#8b5cf6"],
 [style*="box-shadow"][style*="#8d5bff"],
-[style*="box-shadow"][style*="#a78bfa"] {
-  box-shadow: 0 0 20px rgba(46, 156, 190, 0.5) !important;
+[style*="box-shadow"][style*="#a78bfa"],
+[style*="box-shadow"][style*="#2E9CBE"] {
+  box-shadow: 0 0 20px rgba(227, 30, 36, 0.5) !important;
 }
 
-/* Buttons and links */
+/* Buttons and links - Pertamina Red */
 .button,
 .w-button,
 a.button {
-  background-color: #2E9CBE !important;
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+  box-shadow: 0 4px 15px rgba(227, 30, 36, 0.4) !important;
+  border: none !important;
 }
 
 .button:hover,
 .w-button:hover,
 a.button:hover {
-  background-color: #1E7A9A !important;
+  background: linear-gradient(135deg, #B01419 0%, #8A0F13 100%) !important;
+  box-shadow: 0 6px 20px rgba(227, 30, 36, 0.6) !important;
 }
 
-/* Cards and containers with purple accent */
+/* ALL BLUE BUTTONS - FORCE TO RED */
+button[style*="background"][style*="blue"],
+a[style*="background"][style*="blue"],
+div[style*="background"][style*="blue"] {
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+}
+
+/* Specific button classes that might be blue */
+.btn-primary,
+.btn-blue,
+[class*="button-blue"],
+[class*="btn-blue"] {
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+  border-color: #E31E24 !important;
+}
+
+/* Cards and containers with Pertamina accent */
 .card,
 .helper_drawer__item,
 .navbar__drawer_card {
-  border-color: #2E9CBE !important;
+  border-color: #E31E24 !important;
+  background: rgba(227, 30, 36, 0.05) !important;
 }
 
-/* Glow effects */
+/* Glow effects - Pertamina */
 .glow-purple,
 [class*="glow-purple"] {
-  box-shadow: 0 0 30px rgba(154, 255, 251, 0.6),
-              0 0 60px rgba(46, 156, 190, 0.4) !important;
+  box-shadow: 0 0 30px rgba(227, 30, 36, 0.6),
+              0 0 60px rgba(0, 166, 81, 0.4) !important;
 }
 
-/* Gradient backgrounds */
+/* Gradient backgrounds - Pertamina Colors */
 .bg-gradient-purple,
 [class*="bg-gradient-purple"] {
-  background: linear-gradient(135deg, #2E9CBE 0%, #9AFFFB 100%) !important;
+  background: linear-gradient(135deg, #E31E24 0%, #00A651 100%) !important;
 }
 
-/* Radial gradients */
+/* Radial gradients - Pertamina */
 .bg-radial-purple,
 [class*="bg-radial-purple"] {
-  background: radial-gradient(circle, #9AFFFB 0%, #2E9CBE 50%, #1E7A9A 100%) !important;
+  background: radial-gradient(circle, #E31E24 0%, #00A651 50%, #0066CC 100%) !important;
 }
 
-/* Text colors */
+/* Purple/Blue gradient backgrounds - REPLACE WITH PERTAMINA */
+[style*="background: linear-gradient"][style*="purple"],
+[style*="background: linear-gradient"][style*="#8b5cf6"],
+[style*="background: linear-gradient"][style*="#7c3aed"] {
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+}
+
+/* Blue gradient backgrounds - REPLACE WITH PERTAMINA */
+[style*="background: linear-gradient"][style*="blue"],
+[style*="background: linear-gradient"][style*="#3b82f6"],
+[style*="background: linear-gradient"][style*="#2563eb"] {
+  background: linear-gradient(135deg, #E31E24 0%, #00A651 100%) !important;
+}
+
+/* Orange backgrounds - REPLACE WITH PERTAMINA GREEN */
+[style*="background"][style*="orange"],
+[style*="background"][style*="#f97316"],
+[style*="background"][style*="#ea580c"] {
+  background: linear-gradient(135deg, #00A651 0%, #008A43 100%) !important;
+}
+
+/* Text colors - Pertamina */
 .text-purple,
 [class*="text-purple"] {
-  color: #2E9CBE !important;
+  color: #E31E24 !important;
 }
 
 .text-purple-light,
 [class*="text-purple-light"] {
-  color: #9AFFFB !important;
+  color: #FF6B6F !important;
 }
 
-/* SVG fills */
+/* SVG fills - Pertamina Red */
 svg [fill="#8b5cf6"],
 svg [fill="#8d5bff"],
 svg [fill="#e9d5ff"],
-svg [fill="#a78bfa"] {
-  fill: #2E9CBE !important;
+svg [fill="#a78bfa"],
+svg [fill="#2E9CBE"],
+svg [fill="#9AFFFB"] {
+  fill: #E31E24 !important;
 }
 
 svg [stroke="#8b5cf6"],
 svg [stroke="#8d5bff"],
-svg [stroke="#e9d5ff"] {
-  stroke: #2E9CBE !important;
+svg [stroke="#e9d5ff"],
+svg [stroke="#2E9CBE"] {
+  stroke: #E31E24 !important;
 }
 
-/* Specific component overrides */
+/* Specific component overrides - Pertamina */
 .helper_drawer__item:hover {
-  background: linear-gradient(135deg, rgba(46, 156, 190, 0.1) 0%, rgba(154, 255, 251, 0.1) 100%) !important;
-  border-color: #9AFFFB !important;
+  background: linear-gradient(135deg, rgba(227, 30, 36, 0.1) 0%, rgba(0, 166, 81, 0.1) 100%) !important;
+  border-color: #E31E24 !important;
 }
 
-/* Carousel/Swiper Cards - CRITICAL */
+/* Carousel/Swiper Cards - PERTAMINA STYLE */
 .swiper-slide-active .glass-card {
-  border-color: rgba(46, 156, 190, 0.6) !important;
+  border-color: rgba(227, 30, 36, 0.6) !important;
   box-shadow: 
     0 8px 32px rgba(0, 0, 0, 0.3),
-    0 0 40px rgba(154, 255, 251, 0.3),
-    0 0 80px rgba(46, 156, 190, 0.2) !important;
+    0 0 40px rgba(227, 30, 36, 0.3),
+    0 0 80px rgba(0, 166, 81, 0.2) !important;
 }
 
 .swiper-slide-active .glass-card::before {
   background: linear-gradient(135deg, 
-    rgba(46, 156, 190, 0.6) 0%, 
-    rgba(154, 255, 251, 0.6) 100%) !important;
+    rgba(227, 30, 36, 0.6) 0%, 
+    rgba(0, 166, 81, 0.4) 100%) !important;
 }
 
 .swiper-slide-active .glass-role-badge {
-  background: rgba(46, 156, 190, 0.3) !important;
-  border-color: rgba(154, 255, 251, 0.5) !important;
+  background: rgba(227, 30, 36, 0.3) !important;
+  border-color: rgba(227, 30, 36, 0.5) !important;
 }
 
 .swiper-slide-active .glass-card-title {
-  background: linear-gradient(135deg, #ffffff 0%, #9AFFFB 100%) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #E31E24 100%) !important;
+  background-clip: text !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
 .glass-pagination .swiper-pagination-bullet-active {
-  background: linear-gradient(135deg, #2E9CBE 0%, #9AFFFB 100%) !important;
-  border-color: rgba(154, 255, 251, 0.5) !important;
-  box-shadow: 0 0 16px rgba(154, 255, 251, 0.6) !important;
+  background: linear-gradient(135deg, #E31E24 0%, #00A651 100%) !important;
+  border-color: rgba(227, 30, 36, 0.5) !important;
+  box-shadow: 0 0 16px rgba(227, 30, 36, 0.6) !important;
 }
 
-/* Slider dots and indicators */
+/* Slider dots and indicators - Pertamina */
 .w-slider-dot.w-active {
-  background-color: #2E9CBE !important;
+  background: linear-gradient(135deg, #E31E24 0%, #00A651 100%) !important;
 }
 
-/* Progress bars */
+/* Progress bars - Pertamina */
 .progress-bar,
 [class*="progress"] {
-  background-color: #2E9CBE !important;
+  background: linear-gradient(90deg, #E31E24 0%, #00A651 100%) !important;
 }
 
-/* Badges and tags */
+/* Badges and tags - Pertamina */
 .badge,
 .tag,
 [class*="badge"],
 [class*="tag"] {
-  background-color: #2E9CBE !important;
+  background-color: #E31E24 !important;
   color: white !important;
 }
 
-/* Focus states */
+/* Focus states - Pertamina */
 *:focus {
-  outline-color: #2E9CBE !important;
-  box-shadow: 0 0 0 3px rgba(46, 156, 190, 0.3) !important;
+  outline-color: #E31E24 !important;
+  box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.3) !important;
 }
 
-/* Selection */
+/* Selection - Pertamina */
 ::selection {
-  background-color: #2E9CBE !important;
+  background-color: #E31E24 !important;
   color: white !important;
 }
 
 ::-moz-selection {
-  background-color: #2E9CBE !important;
+  background-color: #E31E24 !important;
   color: white !important;
 }
 
-/* Scrollbar (webkit) */
+/* Scrollbar (webkit) - Pertamina */
 ::-webkit-scrollbar-thumb {
-  background-color: #2E9CBE !important;
+  background: linear-gradient(180deg, #E31E24 0%, #B01419 100%) !important;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #1E7A9A !important;
+  background: linear-gradient(180deg, #B01419 0%, #8A0F13 100%) !important;
 }
 
 /* Loading spinners */
@@ -227,14 +281,38 @@ svg [stroke="#e9d5ff"] {
 /* CTA buttons */
 .cta-button,
 .primary-button {
-  background: linear-gradient(135deg, #2E9CBE 0%, #1E7A9A 100%) !important;
-  box-shadow: 0 4px 15px rgba(46, 156, 190, 0.4) !important;
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+  box-shadow: 0 4px 15px rgba(227, 30, 36, 0.4) !important;
+  border: none !important;
 }
 
 .cta-button:hover,
 .primary-button:hover {
-  background: linear-gradient(135deg, #1E7A9A 0%, #156078 100%) !important;
-  box-shadow: 0 6px 20px rgba(46, 156, 190, 0.6) !important;
+  background: linear-gradient(135deg, #B01419 0%, #8A0F13 100%) !important;
+  box-shadow: 0 6px 20px rgba(227, 30, 36, 0.6) !important;
+}
+
+/* Force all inline blue backgrounds to Pertamina Red */
+/* BUT ONLY for buttons, links, and interactive elements */
+/* NOT for sections or containers */
+button[style*="background-color: rgb(59, 130, 246)"],
+button[style*="background-color: #3b82f6"],
+button[style*="background: rgb(59, 130, 246)"],
+button[style*="background: #3b82f6"],
+a.button[style*="background-color: rgb(59, 130, 246)"],
+a.button[style*="background-color: #3b82f6"],
+a.button[style*="background: rgb(59, 130, 246)"],
+a.button[style*="background: #3b82f6"],
+.button[style*="background-color: rgb(59, 130, 246)"],
+.button[style*="background-color: #3b82f6"],
+.button[style*="background: rgb(59, 130, 246)"],
+.button[style*="background: #3b82f6"],
+[class*="btn"][style*="background-color: rgb(59, 130, 246)"],
+[class*="btn"][style*="background-color: #3b82f6"],
+[class*="btn"][style*="background: rgb(59, 130, 246)"],
+[class*="btn"][style*="background: #3b82f6"] {
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+  background-color: #E31E24 !important;
 }
 
 /* Icons with purple */
@@ -260,3 +338,156 @@ svg [stroke="#e9d5ff"] {
 
 /* Replace inline styles (using JavaScript will be needed for this) */
 /* This CSS provides the base overrides */
+
+
+/* ========================================= */
+/* GLOBAL SHADOW REPLACEMENT - PURPLE TO RED */
+/* Replace ALL purple/blue shadows with Pertamina Red ambience */
+/* ========================================= */
+
+/* Replace purple shadows globally */
+*[style*="box-shadow"][style*="139, 92, 246"],
+*[style*="box-shadow"][style*="124, 58, 237"],
+*[style*="box-shadow"][style*="168, 85, 247"],
+*[style*="box-shadow"][style*="#8b5cf6"],
+*[style*="box-shadow"][style*="#7c3aed"],
+*[style*="box-shadow"][style*="#a855f7"] {
+  box-shadow: 0 0 40px rgba(227, 30, 36, 0.4) !important;
+}
+
+/* Replace blue shadows globally */
+*[style*="box-shadow"][style*="59, 130, 246"],
+*[style*="box-shadow"][style*="37, 99, 235"],
+*[style*="box-shadow"][style*="#3b82f6"],
+*[style*="box-shadow"][style*="#2563eb"] {
+  box-shadow: 0 0 40px rgba(227, 30, 36, 0.4) !important;
+}
+
+/* Specific elements that commonly have purple glow */
+.helper_drawer__item,
+.navbar__drawer_card,
+.pricing-card,
+.feature-card,
+[class*="card"],
+[class*="box"] {
+  /* If they have purple/blue shadow, replace with red */
+}
+
+/* Override any purple glow effects */
+[class*="glow"],
+[class*="shadow"],
+[class*="ambient"] {
+  /* Replace purple with red Pertamina */
+}
+
+
+/* ========================================= */
+/* TARGETED COLOR REPLACEMENT - PERTAMINA */
+/* ONLY buttons, borders, glows, accents */
+/* DO NOT FORCE section backgrounds - let them be original */
+/* ========================================= */
+
+/* Replace button backgrounds ONLY with Pertamina Red */
+button[style*="background"][style*="blue"],
+button[style*="background"][style*="purple"],
+a.button[style*="background"][style*="blue"],
+a.button[style*="background"][style*="purple"],
+.button[style*="background"][style*="blue"],
+.button[style*="background"][style*="purple"],
+[class*="btn"][style*="background"][style*="blue"],
+[class*="btn"][style*="background"][style*="purple"] {
+  background: linear-gradient(135deg, #E31E24 0%, #B01419 100%) !important;
+}
+
+/* Card with GLASSMORPHISM + RED AMBIENCE (Pertamina Style) */
+.home-automations_card.is-soshie,
+.home-automations_card.is-cassie,
+.home-automations_card.is-vizzy {
+  /* Remove colored backgrounds - make it glassmorphism */
+  background: rgb(227 30 36 / 44%) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  
+  /* Red Pertamina border */
+  border: 1px solid rgb(0 0 0 / 0%) !important;
+  
+  /* Red Pertamina glow/ambience */
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    0 0 40px rgba(227, 30, 36, 0.4),
+    0 0 80px rgba(227, 30, 36, 0.2),
+    inset 0 0 20px rgba(227, 30, 36, 0.1) !important;
+}
+
+/* Hover effect - stronger red glow */
+.home-automations_card.is-soshie:hover,
+.home-automations_card.is-cassie:hover,
+.home-automations_card.is-vizzy:hover {
+  border: 1px solid rgb(0 0 0 / 0%) !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    0 0 60px rgba(227, 30, 36, 0.6),
+    0 0 100px rgba(227, 30, 36, 0.3),
+    inset 0 0 30px rgba(227, 30, 36, 0.15) !important;
+}
+
+/* Pagination dots - Pertamina Red */
+.swiper-pagination-bullet-active,
+.w-slider-dot.w-active {
+  background: linear-gradient(135deg, #E31E24 0%, #00A651 100%) !important;
+  box-shadow: 0 0 16px rgba(227, 30, 36, 0.6) !important;
+}
+
+/* Border colors - force Pertamina Red (but NOT on sections) */
+button[style*="border"][style*="blue"],
+button[style*="border"][style*="purple"],
+a.button[style*="border"][style*="blue"],
+a.button[style*="border"][style*="purple"],
+.button[style*="border"][style*="blue"],
+.button[style*="border"][style*="purple"],
+[class*="btn"][style*="border"][style*="blue"],
+[class*="btn"][style*="border"][style*="purple"],
+.card[style*="border"][style*="blue"],
+.card[style*="border"][style*="purple"] {
+  border-color: #E31E24 !important;
+}
+
+/* Box shadows with blue/purple - replace with Pertamina Red (but NOT on sections) */
+button[style*="box-shadow"][style*="blue"],
+button[style*="box-shadow"][style*="purple"],
+a.button[style*="box-shadow"][style*="blue"],
+a.button[style*="box-shadow"][style*="purple"],
+.button[style*="box-shadow"][style*="blue"],
+.button[style*="box-shadow"][style*="purple"],
+[class*="btn"][style*="box-shadow"][style*="blue"],
+[class*="btn"][style*="box-shadow"][style*="purple"],
+.card[style*="box-shadow"][style*="blue"],
+.card[style*="box-shadow"][style*="purple"] {
+  box-shadow: 0 0 20px rgba(227, 30, 36, 0.5) !important;
+}
+
+/* DO NOT force section backgrounds - let original CSS handle it */
+
+/* ========================================= */
+/* PRICING SECTION - PRO BUTTON FIX */
+/* Remove red solid background, make it glassmorphism with red border */
+/* ========================================= */
+
+/* Pro button - glassmorphism style */
+.pricing-tab.is-pro,
+[class*="pro"][class*="button"],
+button:contains("Pro"),
+.button-pro {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(227, 30, 36, 0.6) !important;
+  box-shadow: 0 0 30px rgba(227, 30, 36, 0.4) !important;
+  color: white !important;
+}
+
+.pricing-tab.is-pro:hover,
+[class*="pro"][class*="button"]:hover {
+  border: 1px solid rgba(227, 30, 36, 0.9) !important;
+  box-shadow: 0 0 40px rgba(227, 30, 36, 0.6) !important;
+}

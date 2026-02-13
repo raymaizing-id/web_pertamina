@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertamina Color Fix Test</title>
+  <link href="assets/css/color-override.css" rel="stylesheet" type="text/css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #0a0a0f;
+      color: white;
+    }
+    
+    .test-section {
+      margin: 20px 0;
+      padding: 20px;
+      border: 1px solid #333;
+    }
+    
+    .section_home-test {
+      background: linear-gradient(180deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+      padding: 40px;
+      margin: 20px 0;
+    }
+    
+    .background-color-alternate {
+      background-color: #000;
+      padding: 40px;
+      margin: 20px 0;
+    }
+    
+    .button {
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      display: inline-block;
+    }
+    
+    .blue-button {
+      background: rgb(59, 130, 246);
+      color: white;
+    }
+    
+    .purple-button {
+      background: rgb(139, 92, 246);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pertamina Color Fix Test</h1>
+  
+  <div class="test-section">
+    <h2>Test 1: Section Backgrounds (Should Stay BLACK)</h2>
+    <div class="section_home-test">
+      <p>This section should have BLACK/DARK background (gradient: #0a0a0f → #1a1a2e → #0a0a0f)</p>
+    </div>
+    
+    <div class="background-color-alternate">
+      <p>This section should have BLACK background (#000)</p>
+    </div>
+  </div>
+  
+  <div class="test-section">
+    <h2>Test 2: Buttons (Should Turn RED - Pertamina)</h2>
+    <button class="button blue-button">Blue Button → Should be RED</button>
+    <button class="button purple-button">Purple Button → Should be RED</button>
+    <a href="#" class="button blue-button">Blue Link Button → Should be RED</a>
+  </div>
+  
+  <div class="test-section">
+    <h2>Test 3: Pagination Dots</h2>
+    <div style="display: flex; gap: 10px;">
+      <div class="w-slider-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #666;"></div>
+      <div class="w-slider-dot w-active" style="width: 12px; height: 12px; border-radius: 50%; background: rgb(59, 130, 246);"></div>
+      <div class="w-slider-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #666;"></div>
+    </div>
+    <p>Active dot (middle) should be RED with Pertamina gradient</p>
+  </div>
+  
+  <div class="test-section">
+    <h2>Expected Results:</h2>
+    <ul>
+      <li>✅ Section backgrounds: BLACK/DARK (NOT changed)</li>
+      <li>✅ Buttons: Pertamina RED (#E31E24)</li>
+      <li>✅ Active pagination dot: Pertamina RED gradient</li>
+    </ul>
+  </div>
+  
+  <script src="assets/js/pertamina-color-fix.js"></script>
+</body>
+</html>

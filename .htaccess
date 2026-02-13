@@ -1,0 +1,34 @@
+# Prevent IDM and Download Managers from detecting videos
+
+# Disable directory browsing
+Options -Indexes
+
+# Prevent direct access to video files
+<FilesMatch "\.(mp4|webm|avi|mov)$">
+    # Add headers to prevent download manager detection
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Disposition "inline"
+    Header set X-Download-Options "noopen"
+    
+    # Prevent caching for videos
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+    
+    # CORS headers for blob loading
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, OPTIONS"
+    Header set Access-Control-Allow-Headers "Range"
+</FilesMatch>
+
+# Enable byte-range requests for video streaming
+<IfModule mod_headers.c>
+    Header set Accept-Ranges "bytes"
+</IfModule>
+
+# Prevent hotlinking of videos
+RewriteEngine On
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?localhost [NC]
+RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?127\.0\.0\.1 [NC]
+RewriteRule \.(mp4|webm|avi|mov)$ - [F,L]

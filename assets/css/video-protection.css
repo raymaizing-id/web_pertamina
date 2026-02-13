@@ -1,0 +1,85 @@
+/**
+ * Video Protection Styles
+ * Prevents video download and improves security
+ */
+
+/* Disable right-click on all videos */
+video {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+/* Prevent drag on videos */
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+/* Custom controls overlay (optional) */
+.video-protected {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-protected::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Loading state for videos */
+video[data-video-id] {
+  background: rgba(0, 0, 0, 0.1);
+  transition: opacity 0.3s ease;
+}
+
+video[data-video-id]:not([src]) {
+  opacity: 0.5;
+}
+
+/* Prevent text selection on video containers */
+.glass-video-wrapper,
+.home-lore_video,
+#hero-video,
+#heroVideo {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Hide download button in video controls */
+video::-internal-media-controls-download-button {
+  display: none !important;
+}
+
+video::-webkit-media-controls-download-button {
+  display: none !important;
+}
+
+video::-moz-media-controls-download-button {
+  display: none !important;
+}
+
+/* Disable context menu on video wrappers */
+.glass-video-wrapper,
+.home-lore_image-wrapper {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
